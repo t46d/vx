@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Fury Glass Interface v2</title>
+    <style>
+        :root {
+            --red: #ff003c;
+            --glass: rgba(255, 255, 255, 0.05);
+            --neon: 0 0 15px #ff003c, 0 0 30px #ff003c;
+        }
+
+        body {
+            background: #050505;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin: 0;
+            color: white;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        /* خلفية جزيئات متحركة بسيطة */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: radial-gradient(circle, #220000 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveBg 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes moveBg {
+            from { transform: translate(0,0); }
+            to { transform: translate(-50px, -50px); }
+        }
+
+        /* تأثير الزجاج المتطور */
+        .glass-container {
+            position: relative;
+            padding: 50px;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.5);
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+        }
+
+        .glass-container:active {
+            transform: scale(0.95);
+        }
+
+        /* الرمز الغاضب */
+        .middle-finger {
+            font-size: 100px;
+            display: block;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 0 10px var(--red));
+            transition: 0.2s;
+        }
+
+        /* النص المتوهج */
+        .text-neon {
+            font-size: 3.5rem;
+            color: #fff;
+            text-shadow: var(--neon);
+            margin: 0;
+            letter-spacing: -2px;
+            animation: glitch 1s infinite alternate;
+        }
+
+        /* تأثير الغضب (Glitch) */
+        @keyframes glitch {
+            0% { transform: skew(0deg); }
+            20% { transform: skew(-2deg); text-shadow: 2px 2px #00fffb, -2px -2px #ff003c; }
+            40% { transform: skew(2deg); }
+            60% { transform: skew(-1deg); }
+            100% { transform: skew(0deg); }
+        }
+
+        /* تأثير الارتجاج العنيف عند الكليك */
+        .shake {
+            animation: violentShake 0.1s infinite;
+        }
+
+        @keyframes violentShake {
+            0% { transform: translate(2px, 2px); }
+            25% { transform: translate(-2px, -2px); }
+            50% { transform: translate(-2px, 2px); }
+            75% { transform: translate(2px, -2px); }
+            100% { transform: translate(0, 0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="glass-container" id="furyBox" onclick="triggerFury()">
+        <span class="middle-finger">🖕</span>
+        <h1 class="text-neon" id="mainText">FUCK YOU</h1>
+        <p style="opacity: 0.5; margin-top: 15px;">CLICK TO UNLEASH RAGE</p>
+    </div>
+
+    <script>
+        function triggerFury() {
+            const box = document.getElementById('furyBox');
+            const text = document.getElementById('mainText');
+            
+            // إضافة اهتزاز عنيف
+            box.classList.add('shake');
+            text.style.color = "#ffff00"; // تغيير اللون للأصفر (تحذير)
+            
+            // محاكاة صوت تكسير أو تنبيه
+            const context = new (window.AudioContext || window.webkitAudioContext)();
+            const osc = context.createOscillator();
+            const gain = context.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(150, context.currentTime);
+            osc.connect(gain);
+            gain.connect(context.destination);
+            osc.start();
+            gain.gain.exponentialRampToValueAtTime(0.00001, context.currentTime + 0.5);
+            osc.stop(context.currentTime + 0.5);
+
+            // إزالة التأثير بعد 500 ملي ثانية
+            setTimeout(() => {
+                box.classList.remove('shake');
+                text.style.color = "#fff";
+            }, 500);
+        }
+    </script>
+</body>
+</html>
+    <title>Fury Glass Interface - Interactive</title>
+    <style>
+        /* Base Variables */
+        :root {
+            --primary-red: #ff4d4d;
+            --neon-glow: 0 0 20px rgba(255, 77, 77, 0.8), 0 0 40px rgba(255, 77, 77, 0.4);
+            --card-width: 350px;
+            --card-padding: 40px;
+        }
+
+        /* General Body Styling */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #1a0505 0%, #000 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            perspective: 1000px; /* For 3D transformations */
+        }
+
+        /* Animated Background (Pulsing Grid) */
+        .bg-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(45deg, transparent, transparent 2px, rgba(255, 0, 0, 0.05) 2px, rgba(255, 0, 0, 0.05) 4px);
+            z-index: 0;
+            animation: pulse 4s infinite alternate;
+        }
+
+        /* Glass Card Styling */
+        .glass-card {
+            position: relative;
+            z-index: 1;
+            width: var(--card-width);
+            padding: var(--card-padding);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: 0.5s ease;
+            cursor: pointer;
+            transform-style: preserve-3d; /* For child 3D transforms */
+        }
+
+        .glass-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: var(--primary-red);
+            box-shadow: 0 0 30px rgba(255, 77, 77, 0.2);
+        }
+
+        /* Middle Finger Icon (SVG) */
+        .icon-container {
+            font-size: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(255, 77, 77, 0.5));
+            animation: shake 0.5s infinite alternate;
+            transform: translateZ(20px); /* Lift icon slightly in 3D */
+        }
+
+        /* "FUCK YOU" Text Styling */
+        .text-fury {
+            color: var(--primary-red);
+            font-size: 3rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            margin: 0;
+            text-shadow: var(--neon-glow);
+            font-style: italic;
+            transform: translateZ(10px); /* Lift text slightly in 3D */
+        }
+
+        .status-line {
+            height: 2px;
+            width: 50px;
+            background: var(--primary-red);
+            margin: 20px auto;
+            box-shadow: var(--neon-glow);
+            transform: translateZ(5px); /* Lift line slightly in 3D */
+        }
+
+        /* Smaller text for system messages */
+        .system-message {
+            color: #666;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            text-transform: uppercase;
+            transform: translateZ(5px); /* Lift message slightly in 3D */
+        }
+
+        /* Hidden Reset Button */
+        .reset-btn {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            box-shadow: var(--neon-glow);
+            backdrop-filter: blur(8px);
+        }
+
+        .reset-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulse {
+            0% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+            100% { opacity: 0.3; transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg) translateZ(20px); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg) translateZ(20px); }
+            30% { transform: translate(3px, 2px) rotate(0deg) translateZ(20px); }
+            50% { transform: translate(-1px, 2px) rotate(1deg) translateZ(20px); }
+            70% { transform: translate(2px, 1px) rotate(-1deg) translateZ(20px); }
+            100% { transform: translate(1px, -2px) rotate(0deg) translateZ(20px); }
+        }
+
+        /* Glass Shine Effect (on hover) */
+        .glass-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent
+            );
+            transition: 0.5s;
+        }
+
+        .glass-card:hover::before {
+            left: 100%;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-pulse"></div>
+
+    <div class="glass-card" id="interactiveCard">
+        <div class="icon-container" id="cardIcon">
+            🖕
+        </div>
+        <div class="status-line"></div>
+        <h1 class="text-fury" id="cardText">FUCK YOU</h1>
+        <p class="system-message" id="systemMsg">System Error: Pure Rage</p>
+    </div>
+
+    <button class="reset-btn" id="resetButton">RESET SYSTEM</button>
+
+    <script>
+        const card = document.getElementById('interactiveCard');
+        const cardText = document.getElementById('cardText');
+        const cardIcon = document.getElementById('cardIcon');
+        const systemMsg = document.getElementById('systemMsg');
+        const resetButton = document.getElementById('resetButton');
+
+        let clickCount = 0;
+
+        // Sounds (Using base64 for direct embedding, avoiding external files)
+        // These are very short, basic sounds for demonstration.
+        // For production, you'd use proper sound files.
+        const audioSlap = new Audio('data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARJxAAABAAABAAgAZGF0YQAAAAAACpAgA5AE/gQeBA4EEgQhBCoEJQRRBG0FpQXlBnYHHQh+CKMIvwj0CQMJWwo7CusLPwx+DGkMgwzDDPAO9A9+EAoQ/BF0EmgS+BNwExgTeB0dISQiNCL0IvAj1CQEJVwpXCv0MTA0QDa4Orw9gECYQxhGEEvQUjBbkFYQXlBncGiAfECIcIwwjSCLQJjQo6CrMLJAzvDPcO+RCUEfQRdBNYE5gTzBXUHZwfaB7cIBghbCPsI/wkGCYsKOgqrC30MhA0+Db8OrQ99EEgQfhHGEtQTCBPgFPQVlBfoGYgc7B5UHyAf1CDMI3wjbCPYJQgnHCjQKyQsFDCkMow0IDhUPCQ8pENYRxhJqE0gULBWvFegVlBfwGIgd2B6QHygg0CN0ImwjCCM8JCwl8CkQKlQrhCxQMnA2MDjIOmQ+3EDsQPxFVEfQS7BM9E/oTxhUeFkYYHBlpGZgfBCI4I2wmvCbgKJQoUCjsKtwt2DDAMkQz+DeUPCxAjEEcRqhKEE2QUHhXAFh4W4hmcGoQfXCIYJBwlmCkwKmAqfCsgLgwy9DK0NEw4aDjEPUQ+JECYQhxGyE3gU9hXyFpgXghgLGUobhBw1HQgf4B+hIgQk9CLMIwQjPCQsJtApICp0K4wvCDMcMrQ0EDhMPDw9NEJcQPxGyE1wUdhX7FvEYqRrQHGUh6CJ5JSAmdCbwKXQqbCsgLgQxRDMsNDw4eD0wQeRBMEfYTYhXEFz0Y1hojGvkcAxyvIUUlsyb4K+ws1DLcMxw0eDhUPTw9QEEcRRxKbE54UuhV5Ft4XZRnEGfocMSAfIiEkJkwnsio8LGAuMDCUNRgzPDRDOEQ9FEHQQiBFnEkoTehR7FfQWjRfnGPwbIBymHGEjASWnJ1gtOC3wLzQxdDMnNTs6Q0BHS09aX2BpXmJjZHJxcnN1eHx9gYCFioyNjo+Pj5CTlJWXmJman5+goKOkpaanqKmqrK+wsbKztLW2t7i5uru8vb7AwMLDxMTFxcnJysrMzM3Nzc/P0NHS09TV1dXW1tfY2Nna2tvb3Nvc3d3e3t7f3+Dg4OHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4
